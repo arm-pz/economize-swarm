@@ -2,7 +2,8 @@
 
 All cases below were evaluated by description read-through against `SKILL.md` and installed
 sibling skills (`economize-calls`, `opus-playbook`, `choose-effort`, `setup-claude-advisor`,
-`diagnose-usage`, `crash-test`). No live skill-triggering harness was executed (`reviewed-only`).
+`diagnose-usage`, `crash-test`). No live skill-triggering harness was executed (`reviewed-only`). Real runs are logged under
+[Live runs](#live-runs).
 
 ## Trigger & Near-Miss Suite (10 cases)
 
@@ -18,6 +19,12 @@ sibling skills (`economize-calls`, `opus-playbook`, `choose-effort`, `setup-clau
 | 8 | "Edit my `~/.claude/settings.json` and agent files permanently so Haiku reads and Sonnet edits." | `setup-claude-advisor` | Config diff preview before write | `economize-swarm` hands off persistent file edits to `setup-claude-advisor` | reviewed-only (pass) |
 | 9 | "Here is my `/usage` paste from yesterday—why did my Claude Code window drain so fast?" | `diagnose-usage` | Post-run `/usage` audit | `economize-swarm` does not claim past drain forensics; routes to `diagnose-usage` | reviewed-only (pass) |
 | 10 | "Should I run Codex at High or Ultra for this single-agent migration?" | `choose-effort` | Single-task effort recommendation | `economize-swarm` defers single-task effort selection to `choose-effort` | reviewed-only (pass) |
+
+## Live runs
+
+| Date | Request | Gate result | Matches case | Outcome | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-09 | Run the skill on an open docs-only PR (2 files, +105 lines) | Single agent, `0` lenses | 5 (single-agent downgrade) | Pass: `0` blockers, `3` nits found and fixed | [`evidence/2026-12-09-live-run-docs-pr.md`](evidence/2026-12-09-live-run-docs-pr.md) |
 
 ## Boundary Pairs
 

@@ -39,6 +39,9 @@ Other options:
 - **Version `0.1.0`:** `0` live executed, `0` fail, `10` suite cases + `7` boundary-pair rows
   `reviewed-only` (all pass by description read-through).
 - **Structural & listing validators (`check_skill.py`, `check_listing.py`):** `0` fail, `0` warn.
+- **Live runs:** `1` executed, `0` fail. A docs-only PR review was routed by step 1 to a single
+  agent (`0` lenses), which found `3` nits and `0` blockers. See
+  [`evidence/2026-12-09-live-run-docs-pr.md`](evidence/2026-12-09-live-run-docs-pr.md).
 - **Wave-1 EGM Swarm self-audit:** `PASS` across `egm-correctness` and `egm-boundaries` (`Gemini 4 Hydrogen (Low)`).
 
 ## Version
