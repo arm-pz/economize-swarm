@@ -49,12 +49,12 @@
 
 | Candidate | GitHub `in:name` hits | GitHub `topic:` hits | Assessment |
 | :--- | :--- | :--- | :--- |
-| **`economize-swarm`** *(Recommended)* | `0` | `0` | Clean namespace, task-clear to strangers, pairs directly with `economize-calls`, covers both Swarm and multi-lens EGM runs |
+| **`economize-swarm`** *(Recommended)* | `0` | `0` | Clean namespace, task-clear to strangers, covers both Swarm and multi-lens EGM runs |
 | `economize-egm` | `0` | `0` | Clean namespace, but strangers searching for multi-agent token optimization do not search the acronym `egm` |
 | `swarm-budget` | `7` | `0` | Collides with 7 existing repos |
 | `lean-swarm` | `8` | `0` | Collides with 8 existing repos |
 
-**Decision:** Lock **`economize-swarm`** (`arm-pz/economize-swarm`) — zero collisions, immediately clear to someone searching for multi-agent/subagent token control, and consistent with `economize-calls`. *(Confirm before `gh repo create`.)*
+**Decision:** Lock **`economize-swarm`** (`arm-pz/economize-swarm`) — zero collisions, immediately clear to someone searching for multi-agent/subagent token control. *(Confirm before `gh repo create`.)*
 
 ---
 
@@ -63,7 +63,7 @@
 **About (description, 350 character limit):**
 
 ```
-Agent skill that cuts token burn in multi-agent swarms and multi-lens EGM reviews. Gates fan-out before spawning, pins lighter models and effort per seat, shares one context packet, and halts Wave 2 on blockers. Works in Claude Code, Codex, and Antigravity.
+Standalone agent skill that stops EGM goldfish and Swarm workers inheriting the lead's frontier model. Pins haiku/flash per spawn, checks what served, shares one context packet, stops on blockers, and reports usage before and after. Claude Code, Codex, Antigravity.
 ```
 
 **Topics:** `agent-skills`, `claude-code`, `codex-cli`, `antigravity`, `multi-agent`, `subagents`, `token-optimization`, `quota-management`, `code-review`, `prompt-engineering`, `skill-sh`, `llm-cost`
@@ -78,31 +78,9 @@ Agent skill that cuts token burn in multi-agent swarms and multi-lens EGM review
 
 ## 4. README Opening
 
-```markdown
-# economize-swarm
-
-Agent skill that cuts token and quota burn in multi-agent swarms and multi-lens EGM reviews for Claude Code, Codex, and Antigravity. Before spawning workers or reviewers, it gates whether fan-out is warranted, pins lighter models and effort per role instead of inheriting frontier defaults, distributes one shared context packet with bullet-only return caps, and halts Wave 2 on the first blocker or quota spike.
-
-```bash
-npx skills add arm-pz/economize-swarm --skill economize-swarm
-```
-
-## Ask it things like
-
-- "Run an EGM Goldfish review on this auth PR without burning my Claude Pro window."
-- "Set up a token-lean Swarm to refactor these four independent modules."
-- "Stop my spawned reviewers from inheriting xhigh effort and eating credits."
-- "We have 7 reviewers about to scan the whole repo for a small config tweak—make it cheap."
-
-## Siblings
-
-- `economize-calls` — single-agent tool-call batching and prompt prefix caching
-- `choose-effort` — single-task reasoning effort level and Codex Ultra guidance
-- `setup-claude-advisor` — persistent `~/.claude` and `.codex` model tier configuration
-- `opus-playbook` — 1-to-1 worker delegation briefs and diff verification
-- `diagnose-usage` — post-run `/usage` quota drain forensics
-- `crash-test` — fixed 4-seat architecture debate
-```
+From `0.2.0` the README opening is the live `README.md`: it leads with the inheritance problem
+("your elephant runs on Opus, so every goldfish does too") and lists no sibling skills, because
+the skill is standalone.
 
 ---
 
@@ -143,13 +121,13 @@ Drafted as a separate portable Markdown file at `site-page.md` (ready to publish
 | Surface | Effort | Expected value | Action |
 | :--- | :--- | :--- | :--- |
 | **skills.sh (`npx skills`)** | Low (auto-indexes public GitHub repos with `SKILL.md` & `agent-skills` / `skill-sh` topics) | High (direct installer resolution) | Push public repo with topics above, then verify install command |
-| **Caffeinity / Skillsmith (`arm-pz/caffeinity-skills`)** | Low (owned repo) | High (links cleanly beside `opus-playbook`, `choose-effort`, `setup-claude-advisor`, `diagnose-usage`) | Add to marketplace / `workflow-router` W12 or cross-link |
+| **Caffeinity / Skillsmith (`arm-pz/caffeinity-skills`)** | Low (owned repo) | High (owned listing; the skill is standalone) | Add to marketplace / `workflow-router` W12 or cross-link |
 | **Curated `awesome-agent-skills` lists** | Medium (PR following each repo's template) | Medium | Check live guidelines and open PR only after `v0.1.0` tag + `LICENSE` are live |
 | **Community post (X / r/ClaudeAI)** | Medium | Medium | Post only after capturing a real before/after token or `/usage` trace from an actual Swarm/EGM run |
 
 ---
 
-## 8. Apply Commands *(Run ONLY After User Approval)*
+## 8. Apply Commands for `v0.1.0` *(historical; already applied)*
 
 > Prerequisites before running: confirm final name (`economize-swarm`) and add a `LICENSE` file.
 
@@ -165,13 +143,43 @@ gh repo create arm-pz/economize-swarm --public --source=. --remote=origin --push
 
 # 2. Apply GitHub About description and topics (add --homepage once site page is live)
 gh repo edit arm-pz/economize-swarm \
-  --description "Agent skill that cuts token burn in multi-agent swarms and multi-lens EGM reviews. Gates fan-out before spawning, pins lighter models and effort per seat, shares one context packet, and halts Wave 2 on blockers. Works in Claude Code, Codex, and Antigravity." \
+  --description "Standalone agent skill that stops EGM goldfish and Swarm workers inheriting the lead's frontier model. Pins haiku/flash per spawn, checks what served, shares one context packet, stops on blockers, and reports usage before and after. Claude Code, Codex, Antigravity." \
   --add-topic agent-skills,claude-code,codex-cli,antigravity,multi-agent,subagents,token-optimization,quota-management,code-review,prompt-engineering,skill-sh,llm-cost
 
 # 3. Tag and publish v0.1.0 release
 git tag v0.1.0 && git push origin v0.1.0
 gh release create v0.1.0 --title "v0.1.0" --notes "Initial release of economize-swarm (v0.1.0): 4-step fan-out gate, role/effort pinning, shared context packet, and Wave-1 circuit breakers for Swarm and EGM runs. Install: npx skills add arm-pz/economize-swarm --skill economize-swarm"
 ```
+
+---
+
+## 8b. `v0.2.0` Release *(run only after PR #1 is merged, and with the owner's go-ahead)*
+
+Release notes:
+
+```markdown
+economize-swarm 0.2.0: a standalone spawn conductor for EGM and agent Swarms.
+
+- Sets model and effort on every goldfish and worker spawn, so children stop inheriting the elephant's frontier model (`haiku`/`flash` @ `low` for goldfish, `sonnet` @ `medium` for workers).
+- Checks which model served after Wave 1; captures usage before the first spawn and reports the delta.
+- Standalone: no other skill needed. Optional `goldfish` (`model: haiku`, `tools: Read`) and `worker` subagent files, shown before anything is written.
+- Live evidence: two runs in `evidence/`, including a pinned slim EGM where each general-purpose goldfish counted ~86k tokens for a ~3k-token packet.
+
+Install: npx skills add arm-pz/economize-swarm --skill economize-swarm
+```
+
+Commands:
+
+```bash
+git checkout main && git pull
+gh repo edit arm-pz/economize-swarm \
+  --description "Standalone agent skill that stops EGM goldfish and Swarm workers inheriting the lead's frontier model. Pins haiku/flash per spawn, checks what served, shares one context packet, stops on blockers, and reports usage before and after. Claude Code, Codex, Antigravity." \
+  --add-topic egm
+git tag v0.2.0 && git push origin v0.2.0
+gh release create v0.2.0 --title "v0.2.0" --notes-file release-notes-0.2.0.md
+```
+
+Save the release notes above as `release-notes-0.2.0.md` before the last command.
 
 ---
 
