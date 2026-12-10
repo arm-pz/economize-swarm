@@ -67,7 +67,7 @@ call. Model ids are listed by `kiro-cli chat --list-models --format json`.
 
 | Seat | `spawn_run` arguments |
 | :--- | :--- |
-| Goldfish reviewer, scout, reader | `model: claude-haiku-4.5`, `reasoning_effort: low`, `light: true`, `include_memory: false`, `include_lessons: false`, `include_project: false` |
+| Goldfish reviewer, scout, reader | `model: claude-haiku-4.5` (Haiku takes no effort setting, so leave `reasoning_effort` out; the gateway drops it), `light: true`, `include_memory: false`, `include_lessons: false`, `include_project: false` |
 | Swarm worker that edits files | `model: claude-sonnet-4.5`, `reasoning_effort: medium`, `isolate: worktree` when workers share a repo |
 | Elephant / final call | not a spawn: stays on the session model |
 
@@ -77,7 +77,7 @@ call. Model ids are listed by `kiro-cli chat --list-models --format json`.
   `tools: Read`: it removes the context a child would otherwise carry. The brief must then hold
   everything the child needs, so put the context packet in the task text or a file under
   `$KIROCREW_SCRATCH` that the child can read.
-- Setting `model` or `reasoning_effort` starts a separate process per child (about 0.55 GB each).
+- Setting `model` starts a separate process per child (about 0.55 GB each).
   Check `resource_status` first and keep Wave 1 at 2 children when memory is `tight`.
 - Cap the return in the brief (verdict plus at most 5 bullets with `file:line`).
 
