@@ -1,6 +1,6 @@
 ---
 title: "economize-swarm: Stop EGM Goldfish and Swarm Agents Running on Opus"
-description: "A standalone skill that conducts EGM reviews and agent Swarms: pins haiku/flash on every goldfish, checks what served, shares one context packet, and reports usage before and after. Claude Code, Codex, Antigravity."
+description: "Stop EGM goldfish and Swarm workers inheriting Opus: pin haiku/flash on every spawn, share one context packet, report usage. Claude Code, Codex, Antigravity."
 slug: economize-swarm
 repo: https://github.com/arm-pz/economize-swarm
 install: "npx skills add arm-pz/economize-swarm --skill economize-swarm"

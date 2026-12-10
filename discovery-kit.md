@@ -127,7 +127,7 @@ Drafted as a separate portable Markdown file at `site-page.md` (ready to publish
 
 ---
 
-## 8. Apply Commands *(Run ONLY After User Approval)*
+## 8. Apply Commands for `v0.1.0` *(historical; already applied)*
 
 > Prerequisites before running: confirm final name (`economize-swarm`) and add a `LICENSE` file.
 
@@ -150,6 +150,36 @@ gh repo edit arm-pz/economize-swarm \
 git tag v0.1.0 && git push origin v0.1.0
 gh release create v0.1.0 --title "v0.1.0" --notes "Initial release of economize-swarm (v0.1.0): 4-step fan-out gate, role/effort pinning, shared context packet, and Wave-1 circuit breakers for Swarm and EGM runs. Install: npx skills add arm-pz/economize-swarm --skill economize-swarm"
 ```
+
+---
+
+## 8b. `v0.2.0` Release *(run only after PR #1 is merged, and with the owner's go-ahead)*
+
+Release notes:
+
+```markdown
+economize-swarm 0.2.0: a standalone spawn conductor for EGM and agent Swarms.
+
+- Sets model and effort on every goldfish and worker spawn, so children stop inheriting the elephant's frontier model (`haiku`/`flash` @ `low` for goldfish, `sonnet` @ `medium` for workers).
+- Checks which model served after Wave 1; captures usage before the first spawn and reports the delta.
+- Standalone: no other skill needed. Optional `goldfish` (`model: haiku`, `tools: Read`) and `worker` subagent files, shown before anything is written.
+- Live evidence: two runs in `evidence/`, including a pinned slim EGM where each general-purpose goldfish counted ~86k tokens for a ~3k-token packet.
+
+Install: npx skills add arm-pz/economize-swarm --skill economize-swarm
+```
+
+Commands:
+
+```bash
+git checkout main && git pull
+gh repo edit arm-pz/economize-swarm \
+  --description "Standalone agent skill that stops EGM goldfish and Swarm workers inheriting the lead's frontier model. Pins haiku/flash per spawn, checks what served, shares one context packet, stops on blockers, and reports usage before and after. Claude Code, Codex, Antigravity." \
+  --add-topic egm
+git tag v0.2.0 && git push origin v0.2.0
+gh release create v0.2.0 --title "v0.2.0" --notes-file release-notes-0.2.0.md
+```
+
+Save the release notes above as `release-notes-0.2.0.md` before the last command.
 
 ---
 
